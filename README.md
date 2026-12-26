@@ -4,15 +4,15 @@ A font that plays chess.
 
 Type `e2e4` and it draws the board and answers with Black's move. There is no script or engine running: the board, the rules and the opponent are all OpenType substitutions inside the font.
 
-## Play
+## Play (Mac only)
 
 1. Install [Chess.ttf](Chess.ttf).
-2. In TextEdit on a Mac, open a rich text document and pick the font **Chess** at 96 pt.
+2. In TextEdit, open a rich text document and pick the font **Chess** at 96 pt.
 3. Type moves one after another with no spaces: `e2e4g1f3`.
 
 Castle by moving the king (`e1g1`). Pawns promote to a queen unless you add `r`, `n` or `l` (bishop). Backspace takes a move back.
 
-Only TextEdit is well tested. In Chrome-based browsers the board disappears after a few moves.
+In browsers the board breaks partway through a game, and Windows and Linux are untested.
 
 ## Strength
 
@@ -27,7 +27,7 @@ pip install -r src/requirements.txt
 python src/build.py
 ```
 
-This rebuilds the same file, byte for byte. The training code isn't included, only the resulting weights in `src/data`.
+This rebuilds the same file. The training code isn't included, only the resulting weights in `src/data`.
 
 ## Credits
 
