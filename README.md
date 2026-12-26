@@ -16,7 +16,7 @@ Only TextEdit is well tested. In Chrome-based browsers the board disappears afte
 
 ## Strength
 
-Roughly 1550–1700, from 280 games as Black against [Maia](https://github.com/CSSLab/maia-chess) and strength-limited Stockfish. A conventional engine, Stash, won nearly all of another 120.
+Roughly 1550–1700, from 280 games as Black against [Maia](https://github.com/CSSLab/maia-chess) and strength-limited Stockfish. A conventional engine, Stash, won 105 of another 119.
 
 ## Build
 
