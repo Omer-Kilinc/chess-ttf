@@ -1,10 +1,12 @@
 # Chess.ttf
 
-A font that plays chess.
+A font that plays chess. [Play it in your browser](https://omer-kilinc.github.io/chess-ttf/).
 
 Type `e2e4` and it draws the board and answers with Black's move. There is no script or engine running: the board, the rules and the opponent are all OpenType substitutions inside the font.
 
-## Play (Mac only)
+## Play
+
+[In the browser](https://omer-kilinc.github.io/chess-ttf/), on any system. Or as an installed font, on a Mac only:
 
 1. Install [Chess.ttf](Chess.ttf).
 2. In TextEdit, open a rich text document and pick the font **Chess** at 96 pt.
@@ -12,7 +14,7 @@ Type `e2e4` and it draws the board and answers with Black's move. There is no sc
 
 Castle by moving the king (`e1g1`). Pawns promote to a queen unless you add `r`, `n` or `l` (bishop). Backspace takes a move back.
 
-In browsers the board breaks partway through a game, and Windows and Linux are untested.
+Browsers can't run the font on their own: the board breaks partway through a game. The web page gets around this by carrying its own copy of [HarfBuzz](https://github.com/harfbuzz/harfbuzzjs), the text engine that applies the font's rules. The moves still come from the font.
 
 ## Strength
 

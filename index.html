@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess.ttf</title>
+<meta name="description" content="A font that plays chess.">
+<style>
+body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #f4ecd8; color: #142c2f; font: 16px/1.5 system-ui, sans-serif; text-align: center }
+#board { display: grid; place-items: center; box-sizing: border-box; width: min(94vw, 66svh); aspect-ratio: .9; background: #fff }
+#board svg { width: 100%; height: 100% }
+input { box-sizing: border-box; width: min(94vw, 66svh); padding: 10px 14px; border: 1px solid #cbbf9f; border-radius: 0; background: #fff; color: inherit; font: 20px ui-monospace, monospace }
+input:focus { outline: 2px solid #729f92 }
+p { margin: 0 16px }
+a { color: inherit }
+</style>
+<div id="board">Loading the font…</div>
+<input autofocus aria-label="Your moves" placeholder="e2e4" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+<p>You are White. Type <b>e2e4</b>, then <b>g1f3</b>, and keep going. Backspace takes a move back.</p>
+<p><a href="https://github.com/Omer-Kilinc/chess-ttf">How it works</a></p>
+<script type="module">
+const board = document.querySelector('#board')
+const input = document.querySelector('input')
+const worker = new Worker('web/worker.js', { type: 'module' })
+let sent = '' // the text being drawn, or null when idle
+
+function send() {
+  sent = input.value
+  worker.postMessage(sent)
+}
+
+worker.onerror = () => { board.textContent = 'This browser could not start the page.' }
+worker.onmessage = ({ data }) => {
+  if (data.ready) return send()
+  if (data.error) board.textContent = 'The font could not be loaded. Try reloading the page.'
+  else {
+    const paths = data.shapes.map(s => `<path transform="matrix(1 0 0 -1 ${s.x} 0)" fill="${s.fill}" d="${s.d}"/>`)
+    board.innerHTML = `<svg viewBox="${data.box.join(' ')}" aria-hidden="true">${paths.join('')}</svg>`
+    board.dataset.text = sent
+  }
+  const done = sent
+  sent = null
+  if (!data.error && input.value !== done) send()
+}
+input.addEventListener('input', () => { if (sent === null) send() })
+</script>
+</html>
